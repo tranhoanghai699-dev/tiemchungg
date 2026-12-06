@@ -5,7 +5,7 @@ $nhan_vien = yeu_cau_dang_nhap($conn);
 $tu_khoa = trim($_GET['tu_khoa'] ?? '');
 $trang_thai_loc = $_GET['trang_thai'] ?? '';
 
-// 1. Lấy danh sách lượt tiếp nhận (nối các bảng để lấy đủ thông tin)
+// Lấy danh sách lượt tiếp nhận
 $sql = "
     SELECT
         tn.id,
@@ -25,7 +25,7 @@ $sql = "
 
 $tham_so = [];
 if ($tu_khoa != '') {
-    // Gõ "TN001" thì bỏ chữ TN đi để lấy số 1 tìm theo id
+    
     $so_id = (int)str_replace(['TN', 'tn'], '', $tu_khoa);
     $sql .= " WHERE nt.ho_ten LIKE :ten OR tn.id = :so_id";
     $tham_so = [
@@ -39,7 +39,7 @@ $stmt = $conn->prepare($sql);
 $stmt->execute($tham_so);
 $tat_ca = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// 2. Xác định trạng thái từng lượt và lọc theo dropdown
+//Xác định trạng thái từng lượt và lọc theo
 $danh_sach = [];
 foreach ($tat_ca as $dong) {
     if (empty($dong['ket_qua'])) {
