@@ -4,7 +4,7 @@ $nhan_vien = yeu_cau_dang_nhap($conn);
 kiem_tra_quyen($nhan_vien, ['quan_tri', 'le_tan']);
 $csrf_token = tao_csrf_token();
 
-// 1. Lấy người tiêm và vắc xin còn hạn để đổ ra dropdown
+// Lấy người tiêm và vắc xin còn hạn để đổ ra
 $ds_nguoi_tiem = $conn->query("SELECT id, ho_ten, ngay_sinh, ten_nguoi_dai_dien FROM nguoi_tiem ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
 $ds_vac_xin = $conn->query("SELECT id, ten_vac_xin, gia, han_su_dung FROM vac_xin WHERE trang_thai = 'dang_dung' AND han_su_dung >= CURDATE()")->fetchAll(PDO::FETCH_ASSOC);
 
@@ -14,7 +14,7 @@ $id_vac_xin = 0;
 $ngay_tiep_nhan = date('Y-m-d');
 $ghi_chu = '';
 
-// 2. Xử lý khi bấm Lưu thông tin
+// Xử lý khi bấm Lưu thông tin
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $id_nguoi_tiem = (int)($_POST['id_nguoi_tiem'] ?? 0);
     $id_vac_xin = (int)($_POST['id_vac_xin'] ?? 0);
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } elseif ($id_nguoi_tiem <= 0 || $id_vac_xin <= 0 || empty($ngay_tiep_nhan)) {
         $loi = 'Vui lòng chọn đủ hồ sơ người tiêm, vắc xin và ngày tiếp nhận.';
     } else {
-        // Kiểm tra lại ở server: vắc xin phải đang dùng và còn hạn
+        // Kiểm tra lại ở server vắc xin phải đang dùng và còn hạn
         $stmt_vx = $conn->prepare("SELECT id FROM vac_xin WHERE id = :id AND trang_thai = 'dang_dung' AND han_su_dung >= CURDATE()");
         $stmt_vx->execute([':id' => $id_vac_xin]);
 
